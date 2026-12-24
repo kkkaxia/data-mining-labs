@@ -2,6 +2,14 @@
 
 The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), versions follow [SemVer](https://semver.org/).
 
+## [1.0.1] - 2026-12-24
+
+### Added
+
+- `docs/kmeans.gif`: k-means step by step on round groups and on two moons, in both READMEs and on the page of lab 3.
+  `python labs/03_clustering/animate.py` draws it again.
+- The sum of squares and the adjusted Rand index of every step in `results.json` of lab 3. Tests compare them with the animation and its last step with scikit-learn.
+
 ## [1.0.0] - 2026-12-24
 
 ### Changed

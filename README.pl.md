@@ -47,7 +47,12 @@ Laboratoriów 5, 6 i 8 tu nie ma.
 
 ## Klienci: czy te grupy istnieją?
 
-Każdego klienta opisują trzy liczby: ile dni minęło od ostatniego zakupu, ile ma faktur i ile wydał. k-means tworzy cztery grupy, które łatwo nazwać, od stałych
+k-means kończy działanie na dowolnych danych i zawsze zwraca jakieś grupy. Dla punktów z laboratorium 3 prawdziwy podział jest znany: w obu przypadkach suma kwadratów
+przestaje maleć, ale dobrze podzielone są tylko okrągłe grupy.
+
+<img src="docs/kmeans.gif" alt="Animacja k-means. Przy trzech okrągłych grupach algorytm zatrzymuje się w kroku 5, a skorygowany indeks Randa wynosi 0,99. Przy dwóch półksiężycach zatrzymuje się w kroku 6 z wynikiem 0,52, a 55 z 400 punktów trafia do złej grupy" width="100%">
+
+Prawdziwego podziału klientów sklepu nikt nie zna. Każdego klienta opisują trzy liczby: ile dni minęło od ostatniego zakupu, ile ma faktur i ile wydał. k-means tworzy cztery grupy, które łatwo nazwać, od stałych
 dużych odbiorców po osoby, które najczęściej kupiły raz.
 
 <img src="labs/03_customers/figure.png" alt="Po lewej cztery grupy klientów, po prawej stabilność podziału na dwie do ośmiu grup dla klientów i dla dwóch rodzajów chmur" width="100%">
@@ -89,7 +94,7 @@ pip install -e ".[dev]"
 python labs/03_customers/run.py
 ```
 
-Każda część ma własny skrypt `run.py`, który zapisuje obok siebie `figure.png` i `results.json`. Laboratoria 1, 4 (reguły) i 7 raz pobierają Online Retail II (45 MB)
+Każda część ma własny skrypt `run.py`, który zapisuje obok siebie `figure.png` i `results.json`. Animację rysuje `python labs/03_clustering/animate.py`. Laboratoria 1, 4 (reguły) i 7 raz pobierają Online Retail II (45 MB)
 i sprawdzają jego SHA-256. Laboratorium 7 potrzebuje też PostgreSQL: `docker compose up -d --wait` uruchamia go na porcie 55432.
 
 Testy: `pytest`. Uruchamiają laboratoria od nowa i porównują liczby z zapisanymi. Testy na całym Online Retail II są pomijane, dopóki plik nie zostanie pobrany.

@@ -25,6 +25,17 @@ The adjusted Rand index compares the found groups with the true ones: 1 is a per
 On the table from the class (200 shoppers) the old score was best at eps 0.20, where 77 points are noise. With noise counted as 0 it prefers 0.35, the value that the notebook
 used in the end.
 
+## Step by step
+
+![k-means on round groups and on two moons, step by step](../../docs/kmeans.gif)
+
+The animation shows the first of the 20 sets. On the moons the sum of squares falls from 618.5 to 328.3 and k-means stops, but 55 of 400 points are in a wrong group and
+the index is 0.52. On the round groups 1 of 600 points is wrong and the index is 0.99. The sum only measures
+how close the points are to their centres, so it cannot show that the groups are wrong.
+
+k-means tries ten random starts and keeps the best. The animation shows the start with the most steps. All ten end in the same groups, for both shapes.
+`python labs/03_clustering/animate.py` draws it again.
+
 ## One random start is not enough
 
 k-means starts from random centres and can stop in a poor solution. On 25 separate groups one start finds all of them in 84.5% of runs, two starts

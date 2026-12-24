@@ -29,7 +29,7 @@ def percent(value: float, digits: int = 0) -> str:
 
 
 def polish(number: str) -> str:
-    return number.translate(str.maketrans({".": ",", ",": " "}))
+    return number.translate(str.maketrans({".": ",", ",": " "})).replace(" of ", " z ")
 
 
 def main_numbers() -> dict[str, str]:
@@ -44,6 +44,7 @@ def main_numbers() -> dict[str, str]:
     repeated = steps["without: in both sheets"]["revenue"] - steps["without: repeated line"]["revenue"]
     assert planted["refused for the planted reason"] == planted["refused"] == planted["damaged"]
     assert planted["added by a second run"] == 0
+    round_run, moons_run = SHAPES["step by step"].values()
     return {
         "lines": f"{LINES['lines']:,}",
         "too_high": percent(december["too high by"]),
@@ -55,6 +56,11 @@ def main_numbers() -> dict[str, str]:
         "walk": f"{WAVES['median']['price'][0]:.3f}",
         "wrong_sets": str(SHAPES["two moons"]["adjusted Rand"]["eps by score with noise"]["sets below 0.5"]),
         "sets": str(SHAPES["sets"]),
+        "round_steps": str(len(round_run["sum of squares"])),
+        "round_index": f"{round_run['adjusted Rand'][-1]:.2f}",
+        "moons_steps": str(len(moons_run["sum of squares"])),
+        "moons_index": f"{moons_run['adjusted Rand'][-1]:.2f}",
+        "moons_wrong": f"{moons_run['points in the wrong group']} of {moons_run['points']}",
         "best": str(best["customers"]),
         "everybody": str(sum(group["customers"] for group in PEOPLE["groups"])),
         "revenue": percent(best["share of later revenue"]),
@@ -102,6 +108,8 @@ An axis planted at {turn} degrees is found at {angle}
 Of {rules} rules from the first year, {held} keep a confidence of 0.5 in the second, and {both} also a support of 1%
 All {damaged} lines damaged in nine known ways are refused
 {damaged} of {damaged} damaged lines refused, and two bars: the first run loads {loaded} lines, the second none
+it stops at step {round_steps} with an adjusted Rand index of {round_index}
+it stops at step {moons_steps} with {moons_index}, and {moons_wrong} points are in a wrong group
 the adjusted Rand index is {real}. The same test ran on two kinds of clouds, {clouds} of each
 has a mean of {normal}, and {normal_n} of {clouds} are as stable as the customers
 have a mean of {same}, and {same_n} of {clouds} are at least as stable
@@ -128,6 +136,8 @@ Oś ustawiona pod kątem {turn} stopni PCA znajduje pod kątem {angle}
 Z {rules} reguł z pierwszego roku {held} zachowuje w drugim ufność 0,5, a {both} także wsparcie 1%
 Wszystkie {damaged} wierszy uszkodzonych na dziewięć znanych sposobów odrzucono
 Odrzucono {damaged} z {damaged} uszkodzonych wierszy; dwa słupki: pierwsze ładowanie dodaje {loaded} wiersze
+zatrzymuje się w kroku {round_steps}, a skorygowany indeks Randa wynosi {round_index}
+zatrzymuje się w kroku {moons_steps} z wynikiem {moons_index}, a {moons_wrong} punktów trafia do złej grupy
 skorygowany indeks Randa wynosi {real}. Ten sam test wykonano na dwóch rodzajach chmur, po {clouds} każdego
 ma średnio {normal}, a tak stabilnych jak klienci jest {normal_n} z {clouds}
 mają średnio {same}, a co najmniej tak samo stabilnych jest {same_n} z {clouds}
@@ -280,6 +290,11 @@ def page_numbers() -> dict[str, dict[str, str]]:
     clear = PEOPLE["planted groups"]["spread 0.6"]["silhouette of three groups"]
     december, returns, starts = LINES["december 2010"], LINES["returns"], SHAPES["25 groups found, by random starts"]
     shares = AXES["share after a turn"]["standardized"]
+    round_run, moons_run = SHAPES["step by step"].values()
+    for run in (round_run, moons_run):
+        assert run["starts that end in the groups of scikit-learn"] == run["starts"] == 10
+    quoted = main_numbers()
+    round_index = quoted["round_index"]
     fewest, most = RULES["planted"]["rules found"].values()
     return {
         "01_transactions": f"""{reasons["in both sheets"]:,} lines twice
@@ -302,6 +317,9 @@ On the moons {main_numbers()["wrong_sets"]} sets of {SHAPES["sets"]} still go wr
 one start finds all of them in {percent(starts["1"], 1)} of runs, two starts in {percent(starts["2"])}
 the score is still {SHAPES["different density"]["adjusted Rand"]["best eps"]["mean"]:.2f}
 where {SHOPPERS["eps 0.2"]["points called noise"]} points are noise
+falls from {moons_run["sum of squares"][0]:.1f} to {moons_run["sum of squares"][-1]:.1f} and k-means stops
+but {quoted["moons_wrong"]} points are in a wrong group and the index is {quoted["moons_index"]}
+{round_run["points in the wrong group"]} of {round_run["points"]} points is wrong and the index is {round_index}
 was {SHOPPERS["inertia of 8 groups, one start"]:.1f}, while 50 starts give {SHOPPERS["with 50 starts"]:.1f}""",
         "03_customers": f"""about {main_numbers()["everybody"]} customers
 {PEOPLE["stability"]["2"]["customers"]:.2f} against {PEOPLE["stability"]["4"]["customers"]:.2f}

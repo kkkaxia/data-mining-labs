@@ -45,7 +45,12 @@ Labs 5, 6 and 8 are not here.
 
 ## Customers: are the groups real?
 
-Each customer is described by three numbers: days since the last purchase, number of invoices, money spent. k-means makes four groups that are easy to
+k-means stops on any data and always returns groups. On points from lab 3 the true groups are known: in both runs the sum of squares stops falling, but
+only the round groups are found correctly.
+
+<img src="docs/kmeans.gif" alt="Animation of k-means. On three round groups it stops at step 5 with an adjusted Rand index of 0.99. On two moons it stops at step 6 with 0.52, and 55 of 400 points are in a wrong group" width="100%">
+
+For the customers of the shop nobody knows the true groups. Each customer is described by three numbers: days since the last purchase, number of invoices, money spent. k-means makes four groups that are easy to
 name, from regular big buyers to people who mostly came once.
 
 <img src="labs/03_customers/figure.png" alt="Left: four groups of customers. Right: stability of two to eight groups, for customers and for two kinds of clouds" width="100%">
@@ -86,7 +91,7 @@ pip install -e ".[dev]"
 python labs/03_customers/run.py
 ```
 
-Every part has its own `run.py`, which writes `figure.png` and `results.json` next to itself. Labs 1, 4 (rules) and 7 download Online Retail II once (45 MB) and
+Every part has its own `run.py`, which writes `figure.png` and `results.json` next to itself. `python labs/03_clustering/animate.py` draws the animation. Labs 1, 4 (rules) and 7 download Online Retail II once (45 MB) and
 check its SHA-256. Lab 7 also needs PostgreSQL: `docker compose up -d --wait` starts it on port 55432.
 
 Tests: `pytest`. They run the labs again and compare the numbers with the saved ones. Tests on the whole Online Retail II are skipped until it is
