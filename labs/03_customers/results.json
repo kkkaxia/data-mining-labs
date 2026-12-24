@@ -1,0 +1,186 @@
+{
+  "date": "2011-06-01",
+  "groups": [
+    {
+      "customers": 761,
+      "median recency": 19.0,
+      "median frequency": 13.0,
+      "median monetary": 4854.14,
+      "came back": 0.9264,
+      "share of later revenue": 0.6761
+    },
+    {
+      "customers": 1424,
+      "median recency": 174.0,
+      "median frequency": 4.0,
+      "median monetary": 1358.085,
+      "came back": 0.5765,
+      "share of later revenue": 0.1829
+    },
+    {
+      "customers": 718,
+      "median recency": 22.0,
+      "median frequency": 3.0,
+      "median monetary": 715.055,
+      "came back": 0.6657,
+      "share of later revenue": 0.0837
+    },
+    {
+      "customers": 1990,
+      "median recency": 238.5,
+      "median frequency": 1.0,
+      "median monetary": 282.585,
+      "came back": 0.2724,
+      "share of later revenue": 0.0572
+    }
+  ],
+  "stability": {
+    "2": {
+      "customers": 0.9738,
+      "clouds, mean": 0.9705,
+      "clouds, lowest": 0.9559,
+      "clouds, highest": 0.9839,
+      "clouds at least as stable": 7
+    },
+    "3": {
+      "customers": 0.9197,
+      "clouds, mean": 0.9354,
+      "clouds, lowest": 0.8948,
+      "clouds, highest": 0.9663,
+      "clouds at least as stable": 14
+    },
+    "4": {
+      "customers": 0.9514,
+      "clouds, mean": 0.9429,
+      "clouds, lowest": 0.9122,
+      "clouds, highest": 0.963,
+      "clouds at least as stable": 9
+    },
+    "5": {
+      "customers": 0.872,
+      "clouds, mean": 0.8935,
+      "clouds, lowest": 0.7896,
+      "clouds, highest": 0.9425,
+      "clouds at least as stable": 17
+    },
+    "6": {
+      "customers": 0.8943,
+      "clouds, mean": 0.8949,
+      "clouds, lowest": 0.8379,
+      "clouds, highest": 0.94,
+      "clouds at least as stable": 11
+    },
+    "7": {
+      "customers": 0.7094,
+      "clouds, mean": 0.8176,
+      "clouds, lowest": 0.7125,
+      "clouds, highest": 0.915,
+      "clouds at least as stable": 20
+    },
+    "8": {
+      "customers": 0.8016,
+      "clouds, mean": 0.7658,
+      "clouds, lowest": 0.5792,
+      "clouds, highest": 0.8497,
+      "clouds at least as stable": 8
+    }
+  },
+  "planted groups": {
+    "sets": 10,
+    "clouds per set": 10,
+    "spread 1.0": {
+      "sets that beat every cloud": 10,
+      "k-means against the truth": 0.8876
+    },
+    "spread 2.0": {
+      "sets that beat every cloud": 6,
+      "k-means against the truth": 0.3935
+    },
+    "spread 2.5": {
+      "sets that beat every cloud": 7,
+      "k-means against the truth": 0.2643
+    }
+  },
+  "against a ranking": {
+    "2010-06-01": {
+      "customers": 2670,
+      "in the best group": 316,
+      "best group": {
+        "share of later revenue": 0.5356,
+        "came back": 0.9684
+      },
+      "spent the most": {
+        "share of later revenue": 0.5605,
+        "came back": 0.9114
+      },
+      "bought most often": {
+        "share of later revenue": 0.5267,
+        "came back": 0.9525
+      }
+    },
+    "2010-09-01": {
+      "customers": 3287,
+      "in the best group": 470,
+      "best group": {
+        "share of later revenue": 0.5777,
+        "came back": 0.9426
+      },
+      "spent the most": {
+        "share of later revenue": 0.6093,
+        "came back": 0.8872
+      },
+      "bought most often": {
+        "share of later revenue": 0.5474,
+        "came back": 0.934
+      }
+    },
+    "2010-12-01": {
+      "customers": 4224,
+      "in the best group": 705,
+      "best group": {
+        "share of later revenue": 0.6543,
+        "came back": 0.9078
+      },
+      "spent the most": {
+        "share of later revenue": 0.6884,
+        "came back": 0.8454
+      },
+      "bought most often": {
+        "share of later revenue": 0.6128,
+        "came back": 0.8823
+      }
+    },
+    "2011-03-01": {
+      "customers": 4497,
+      "in the best group": 631,
+      "best group": {
+        "share of later revenue": 0.6543,
+        "came back": 0.9081
+      },
+      "spent the most": {
+        "share of later revenue": 0.6889,
+        "came back": 0.8574
+      },
+      "bought most often": {
+        "share of later revenue": 0.6011,
+        "came back": 0.87
+      }
+    },
+    "2011-06-01": {
+      "customers": 4893,
+      "in the best group": 761,
+      "best group": {
+        "share of later revenue": 0.6761,
+        "came back": 0.9264
+      },
+      "spent the most": {
+        "share of later revenue": 0.704,
+        "came back": 0.866
+      },
+      "bought most often": {
+        "share of later revenue": 0.6506,
+        "came back": 0.8975
+      }
+    }
+  }
+}

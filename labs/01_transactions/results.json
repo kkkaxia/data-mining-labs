@@ -1,0 +1,58 @@
+{
+  "planted": {
+    "shops": 20,
+    "cleaned exactly": 20
+  },
+  "lines": 1067371,
+  "problems": {
+    "in both sheets": 22523,
+    "repeated line": 11814,
+    "price not above zero": 6207,
+    "sign does not match the invoice type": 3458,
+    "not a product": 6093
+  },
+  "lines on returns": 19494,
+  "lines without a customer": 243007,
+  "steps": {
+    "all lines": {
+      "removed": 0,
+      "revenue": 19287250.568
+    },
+    "without: in both sheets": {
+      "removed": 22523,
+      "revenue": 18909762.118
+    },
+    "without: repeated line": {
+      "removed": 11814,
+      "revenue": 18854981.848
+    },
+    "without: price not above zero": {
+      "removed": 6019,
+      "revenue": 19013657.988
+    },
+    "without: sign does not match the invoice type": {
+      "removed": 1,
+      "revenue": 19013284.418
+    },
+    "without: not a product": {
+      "removed": 5888,
+      "revenue": 18925714.33
+    }
+  },
+  "lines left": 1021126,
+  "published revenue too high by": 0.0191,
+  "december 2010": {
+    "as published": 1126445.47,
+    "every line once": 748957.02,
+    "too high by": 0.504
+  },
+  "share of sales without a customer": 0.1311,
+  "returns": {
+    "returned lines": 17586,
+    "no earlier purchase": 1532
+  },
+  "dates sorted as text": {
+    "first": "1/10/2010 10:26",
+    "last": "9/9/2011 9:52"
+  }
+}

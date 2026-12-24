@@ -1,0 +1,47 @@
+{
+  "houses in Melbourne": {
+    "missing bedrooms": 0.23630891205403023,
+    "correlation of rooms and bedrooms": 0.95874113227469,
+    "after filling with the median": 0.831746341663898
+  },
+  "shopping centre": {
+    "points": 200,
+    "inertia of 8 groups, one start": 113.72723000071335,
+    "with 50 starts": 103.8285775879629,
+    "eps 0.2": {
+      "points called noise": 77,
+      "score without noise": 0.5856126991466907,
+      "score with noise": 0.36015180997521473
+    },
+    "eps 0.25": {
+      "points called noise": 50,
+      "score without noise": 0.531656604742725,
+      "score with noise": 0.39874245355704374
+    },
+    "eps 0.3": {
+      "points called noise": 35,
+      "score without noise": 0.5243276105881419,
+      "score with noise": 0.4325702787352171
+    },
+    "eps 0.35": {
+      "points called noise": 23,
+      "score without noise": 0.5577457478878458,
+      "score with noise": 0.49360498688074356
+    },
+    "eps 0.4": {
+      "points called noise": 15,
+      "score without noise": 0.4780592455223124,
+      "score with noise": 0.44220480210813895
+    },
+    "eps 0.45": {
+      "points called noise": 11,
+      "score without noise": 0.35364142756852107,
+      "score with noise": 0.3341911490522524
+    },
+    "eps 0.5": {
+      "points called noise": 8,
+      "score without noise": 0.3875583892728279,
+      "score with noise": 0.37205605370191475
+    }
+  }
+}

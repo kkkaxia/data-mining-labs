@@ -1,0 +1,45 @@
+{
+  "planted": {
+    "exports": 5,
+    "lines": 30036,
+    "damaged": 1000,
+    "refused": 1000,
+    "refused for the planted reason": 1000,
+    "correct lines": 29036,
+    "correct lines loaded": 29036,
+    "added by a second run": 0
+  },
+  "lost decimal point": {
+    "damaged": 25,
+    "refused": 0
+  },
+  "shop": {
+    "runs": {
+      "first sheet": {
+        "read": 525461,
+        "loaded": 514911,
+        "known": 0,
+        "refused": 10550
+      },
+      "second sheet": {
+        "read": 541910,
+        "loaded": 512103,
+        "known": 22025,
+        "refused": 7782
+      },
+      "second sheet again": {
+        "read": 541910,
+        "loaded": 0,
+        "known": 534128,
+        "refused": 7782
+      }
+    },
+    "reasons": {
+      "repeats an earlier line": 12135,
+      "price is not above zero": 6207,
+      "sign does not match the invoice type": 3458
+    },
+    "revenue in the database": 18925714.33,
+    "revenue in lab 1": 18925714.33
+  }
+}
