@@ -2,7 +2,7 @@
 
 <p align="right"><a href="README.md">English</a> | <b>Polski</b></p>
 
-<img src="docs/banner.png" alt="Baner z tytułem i wykresem klientów sklepu, 761 najlepszych zaznaczono ramką" width="100%">
+<img src="docs/banner.png" alt="Baner z tytułem i wykresem klientów sklepu w czterech kolorach, 761 najlepszych na niebiesko" width="100%">
 
 [![CI](https://img.shields.io/github/actions/workflow/status/kkkaxia/data-mining-labs/ci.yml?style=for-the-badge&label=testy&color=1e2648)](https://github.com/kkkaxia/data-mining-labs/actions/workflows/ci.yml)
 ![Python 3.11+](https://img.shields.io/badge/python-3.11+-1e2648?style=for-the-badge)
@@ -12,10 +12,11 @@
 # Laboratoria z eksploracji danych
 
 Pięć laboratoriów w ośmiu częściach: czyszczenie danych, grupowanie, składowe główne, reguły koszykowe i ładowanie do bazy. W prawdziwych danych nie ma klucza
-odpowiedzi, dlatego każda metoda działa najpierw na danych, w których odpowiedź jest z góry ustalona, a potem ten sam kod przetwarza dwa lata sprzedaży sklepu
-internetowego, czyli 1 067 371 wierszy.
+odpowiedzi, dlatego każda metoda jest najpierw porównana ze znaną odpowiedzią. Czyszczenie, grupy klientów, reguły koszykowe i ładowanie działają potem na dwóch latach
+sprzedaży sklepu internetowego, czyli na 1 067 371 wierszach.
 
-Główny wynik: k-means dzieli klientów na cztery stabilne grupy, ale chmury punktów bez żadnych grup dają równie stabilny podział.
+Główny wynik: k-means dzieli klientów na cztery grupy, które powtarzają się na losowych połowach danych. Dla danych z 1 czerwca 2011 są stabilniejsze niż 40 gładkich chmur o rozkładzie normalnym, ale 20 z 40
+chmur z takimi samymi wartościami w każdej kolumnie jest równie stabilnych. Sama stabilność nie dowodzi więc, że te grupy istnieją.
 
 [Laboratoria](#laboratoria) | [Klienci](#klienci-czy-te-grupy-istnieją) | [Znalezione błędy](#błędy-znalezione-przy-przepisywaniu) | [Uruchomienie](#uruchomienie) | [Struktura](#struktura)
 
@@ -30,15 +31,15 @@ Opisy laboratoriów są po angielsku.
 </tr>
 <tr>
 <td><a href="labs/02_autocorrelation/README.md"><img src="docs/cards/02_autocorrelation.jpg" alt="Symulowana cena z pięciu lat" width="100%"></a><br><b><a href="labs/02_autocorrelation/README.md">2. Autokorelacja</a></b><br>Cena, która zmienia się czysto losowo, i tak ma autokorelację 0,997 z dnia na dzień.</td>
-<td><a href="labs/03_clustering/README.md"><img src="docs/cards/03_clustering.jpg" alt="Dwa półksiężyce podzielone źle przez k-means i dobrze przez DBSCAN" width="100%"></a><br><b><a href="labs/03_clustering/README.md">3. k-means i DBSCAN</a></b><br>DBSCAN bezbłędnie rozdziela dwa półksiężyce, chyba że eps wybiera się miarą, która pomija szum.</td>
+<td><a href="labs/03_clustering/README.md"><img src="docs/cards/03_clustering.jpg" alt="Dwa półksiężyce podzielone źle przez k-means i dobrze przez DBSCAN" width="100%"></a><br><b><a href="labs/03_clustering/README.md">3. k-means i DBSCAN</a></b><br>DBSCAN bezbłędnie rozdziela dwa półksiężyce, gdy eps wybrano na podstawie znanej odpowiedzi. Bez niej nawet poprawiona miara zawodzi w 5 zbiorach z 20.</td>
 </tr>
 <tr>
 <td><a href="labs/03_customers/README.md"><img src="docs/cards/03_customers.jpg" alt="Klienci sklepu jako punkty w czterech kolorach" width="100%"></a><br><b><a href="labs/03_customers/README.md">3. Grupy klientów</a></b><br>761 z 4893 klientów odpowiada za 68% tego, co wszyscy razem wydają w następnych sześciu miesiącach.</td>
 <td><a href="labs/04_pca/README.md"><img src="docs/cards/04_pca.jpg" alt="Chmura punktów z dwiema osiami znalezionymi przez PCA" width="100%"></a><br><b><a href="labs/04_pca/README.md">4. Składowe główne</a></b><br>Oś ustawiona pod kątem 40 stopni PCA znajduje pod kątem 39,7. Obrót chmury zmienia udziały wariancji tylko po standaryzacji.</td>
 </tr>
 <tr>
-<td><a href="labs/04_basket_rules/README.md"><img src="docs/cards/04_basket_rules.jpg" alt="Słupki: im wyższa początkowa ufność reguł, tym więcej z nich działa rok później" width="100%"></a><br><b><a href="labs/04_basket_rules/README.md">4. Reguły koszykowe</a></b><br>Własna implementacja Apriori. Z 291 reguł z pierwszego roku w drugim nadal działa 209.</td>
-<td><a href="labs/07_etl/README.md"><img src="docs/cards/07_etl.jpg" alt="Dwa słupki: pierwsze ładowanie dodaje 512 103 wiersze, drugie żadnego" width="100%"></a><br><b><a href="labs/07_etl/README.md">7. Ładowanie do PostgreSQL</a></b><br>Wszystkie 1000 uszkodzonych wierszy odrzucono z właściwym powodem. Drugie uruchomienie niczego nie dodaje.</td>
+<td><a href="labs/04_basket_rules/README.md"><img src="docs/cards/04_basket_rules.jpg" alt="Słupki: im wyższa początkowa ufność reguł, tym więcej z nich działa rok później" width="100%"></a><br><b><a href="labs/04_basket_rules/README.md">4. Reguły koszykowe</a></b><br>Własna implementacja Apriori. Z 293 reguł z pierwszego roku 209 zachowuje w drugim ufność 0,5, a 164 także wsparcie 1%.</td>
+<td><a href="labs/07_etl/README.md"><img src="docs/cards/07_etl.jpg" alt="Odrzucono 1125 z 1125 uszkodzonych wierszy; dwa słupki: pierwsze ładowanie dodaje 512 103 wiersze, drugie żadnego" width="100%"></a><br><b><a href="labs/07_etl/README.md">7. Ładowanie do PostgreSQL</a></b><br>Wszystkie 1125 wierszy uszkodzonych na dziewięć znanych sposobów odrzucono z właściwym powodem. Drugie uruchomienie niczego nie dodaje.</td>
 </tr>
 </table>
 
@@ -49,13 +50,19 @@ Laboratoriów 5, 6 i 8 tu nie ma.
 Każdego klienta opisują trzy liczby: ile dni minęło od ostatniego zakupu, ile ma faktur i ile wydał. k-means tworzy cztery grupy, które łatwo nazwać, od stałych
 dużych odbiorców po osoby, które najczęściej kupiły raz.
 
-<img src="labs/03_customers/figure.png" alt="Po lewej cztery grupy klientów, po prawej stabilność podziału na dwie do ośmiu grup dla klientów i dla chmur bez grup" width="100%">
+<img src="labs/03_customers/figure.png" alt="Po lewej cztery grupy klientów, po prawej stabilność podziału na dwie do ośmiu grup dla klientów i dla dwóch rodzajów chmur" width="100%">
 
-Na losowych połowach klientów wychodzą prawie te same grupy: skorygowany indeks Randa wynosi 0,95. Ten sam test na 20 chmurach bez grup, z takimi samymi
-wartościami w każdej kolumnie, daje średnio 0,94, a 9 z tych 20 chmur jest co najmniej tak samo stabilnych jak klienci. Grupy są więc wygodnym opisem, ale ich
-stabilność nie dowodzi, że istnieją cztery rodzaje klientów.
+Na losowych połowach klientów wychodzą prawie te same grupy: skorygowany indeks Randa wynosi 0,95. Ten sam test wykonano na dwóch rodzajach
+chmur, po 40 każdego:
 
-Grupy porównano też ze zwykłą listą klientów, którzy wydali najwięcej. Na pięciu datach lista obejmowała od 2,5 do 3,5 punktu procentowego więcej późniejszego przychodu,
+- **Jedna chmura o rozkładzie normalnym**, z taką samą kowariancją, ma średnio 0,88, a tak stabilnych jak klienci jest 0 z 40.
+- **Chmury z takimi samymi wartościami w każdej kolumnie** i taką samą korelacją mają średnio 0,94, a co najmniej tak samo stabilnych jest 20 z 40. W pojedynczych
+  kolumnach są skupiska, na przykład 31% klientów ma dokładnie jedną fakturę, i dla tej daty to wystarcza, żeby wyjaśnić wynik.
+
+Odpowiedź zależy też od daty. Dla czterech wcześniejszych dat co najmniej tak samo stabilnych jest od 1 do 17 chmur normalnych i od 2 do 28 chmur z takimi samymi
+kolumnami. Grupy są wygodnym opisem, ale to nie dowód, że istnieją cztery rodzaje klientów.
+
+Grupy porównano też ze zwykłą listą klientów, którzy wydali najwięcej. Dla każdej z pięciu dat lista obejmowała od 2,5 do 3,5 punktu procentowego więcej późniejszego przychodu,
 a w najlepszej grupie było o 5 do 6 punktów więcej klientów, którzy wrócili. Szczegóły są na [stronie laboratorium](labs/03_customers/README.md), a
 [notatnik](notebooks/tour.ipynb) pokazuje całość krok po kroku.
 
@@ -85,8 +92,8 @@ python labs/03_customers/run.py
 Każda część ma własny skrypt `run.py`, który zapisuje obok siebie `figure.png` i `results.json`. Laboratoria 1, 4 (reguły) i 7 raz pobierają Online Retail II (45 MB)
 i sprawdzają jego SHA-256. Laboratorium 7 potrzebuje też PostgreSQL: `docker compose up -d --wait` uruchamia go na porcie 55432.
 
-Testy: `pytest`. Uruchamiają laboratoria od nowa i porównują liczby z zapisanymi. Testy na całym Online Retail II są pomijane, dopóki plik nie zostanie pobrany,
-także w CI. Testy ładowania są pomijane, gdy PostgreSQL nie działa.
+Testy: `pytest`. Uruchamiają laboratoria od nowa i porównują liczby z zapisanymi. Testy na całym Online Retail II są pomijane, dopóki plik nie zostanie pobrany.
+CI go nie pobiera, więc nie sprawdza liczb z laboratoriów 1 i 4 (reguły) ani ze sklepu w laboratorium 7. Testy ładowania są pomijane, gdy PostgreSQL nie działa.
 
 ## Struktura
 
@@ -109,7 +116,7 @@ tests/             przykłady policzone ręcznie, porównania z scikit-learn i m
 
 - Grupy klientów pochodzą z jednego sklepu, w którym kupuje wielu hurtowników. Test stabilności może przeoczyć grupy, które mocno na siebie zachodzą.
 - Powtórzone wiersze faktury są usuwane, choć część z nich to być może dwie takie same sztuki zeskanowane osobno. Dają 0,3% przychodu.
-- Kontrola przed ładowaniem ogląda każdy wiersz osobno, więc przepuszcza cenę, w której zginął przecinek.
+- Kontrola przed ładowaniem ogląda każdy wiersz osobno, więc przepuszcza cenę, w której zginął przecinek, i datę z zamienionym dniem i miesiącem.
 
 ## O projekcie
 

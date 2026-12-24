@@ -23,7 +23,7 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), ver
 
 ### Added
 
-- Groups of customers by recency, frequency and money, compared with clouds without groups and with a plain ranking.
+- Groups of customers by recency, frequency and money, compared on five dates with two kinds of clouds and with plain rankings.
 - Basket rules from one year checked in the next one.
 - Lab 7: loading into PostgreSQL with a reason for every refused line.
 - A notebook, tests, and README in English and Polish.
