@@ -1,7 +1,7 @@
 # Lab 4, part two: association rules
 
-Which products are bought together. Apriori is written from scratch and compared with `mlxtend`, first on ten receipts, then on baskets with planted rules, then on
-a real shop.
+Which products are bought together. Apriori is written from scratch and runs on ten receipts, on baskets with planted rules, and on a real shop.
+The tests compare it with `mlxtend` on made-up baskets.
 
 ![Confidence of the rules in the first and in the second year, and the share of rules that still hold](figure.png)
 

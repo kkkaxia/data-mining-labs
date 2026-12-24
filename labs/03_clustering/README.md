@@ -15,6 +15,8 @@ The adjusted Rand index compares the found groups with the true ones: 1 is a per
 | different density | 0.44 | **0.92** | 0.52 | 0.56 |
 
 - k-means cuts the moons in half, because it only looks at the distance to a centre.
+- For different densities DBSCAN finds the two dense groups and calls most of the wide one noise. The index treats noise as one more group, which is why the score is
+  still 0.92.
 - "Best eps" is chosen with the true groups known, which is impossible on real data. The last two columns choose it without them.
 - The notebook left the noise out of the silhouette. Such a score likes a small eps, which keeps a few dense spots and throws the rest away: on
   the moons 88% of the points were called noise.

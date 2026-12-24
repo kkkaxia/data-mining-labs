@@ -40,7 +40,7 @@ def as_text(moments: pd.Series) -> pd.Series:
 
 
 def returns_without_purchase(clean: pd.DataFrame) -> dict[str, int]:
-    """Returned lines whose customer has no earlier line with the same product: the purchase is older than the data."""
+    """Returned lines whose customer has no earlier purchase of the same product in the data."""
     known = clean[clean["customer_id"].notna()]
     returned = sales.is_return(known)
     first = known[~returned].groupby(["customer_id", "stock_code"])["sold_at"].min().rename("bought_at")

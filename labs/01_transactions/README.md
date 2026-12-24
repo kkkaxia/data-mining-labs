@@ -23,8 +23,8 @@ Online Retail II is one workbook with two sheets. Both contain the days from 1 t
 - 3,458 lines have a sign that does not match the invoice type. All but one also have a price of zero, so an earlier step removes them.
 - A repeated line may be a mistake of the till or two equal items scanned separately. The data does not say which. All of them together are 0.3% of
   the revenue.
-- 1,532 of 17,586 returned lines have no earlier purchase of that product by that customer. The first return in the file is one of them: the purchase was
-  made before December 2009, when the data starts.
+- 1,532 of 17,586 returned lines have no earlier purchase of that product by that customer. The first return in the file is one of them.
+  It is from 1 December 2009, the day the data starts, so the purchase was probably earlier. The file cannot confirm it.
 - Lines without a customer number bring 13% of sales. They stay in the revenue, but cannot be used in the [customer groups](../03_customers/README.md).
 
 In the first version the dates were text, so sorting put January 2010 first and September 2011 last. Here they are dates from the start.
