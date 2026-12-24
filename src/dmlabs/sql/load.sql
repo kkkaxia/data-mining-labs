@@ -6,16 +6,26 @@ select distinct on (stock_code) stock_code, description
 from checked
 where cardinality(reasons) = 0
 order by stock_code, description is null, sold_at desc
-on conflict do nothing;
+on conflict (stock_code) do update
+set description = excluded.description
+where product.description is null and excluded.description is not null;
 
 insert into shop.customer
 select distinct customer_id from checked where cardinality(reasons) = 0 and customer_id is not null
 on conflict do nothing;
 
-with added as (
+with last_line as (
+    select invoice, max(line_no) as line_no
+    from shop.sale_line
+    where invoice in (select invoice from checked)
+    group by invoice
+),
+added as (
     insert into shop.sale_line (invoice, line_no, stock_code, customer_id, country, quantity, price, sold_at)
-    select invoice, line_no, stock_code, customer_id, country, quantity, price, sold_at
+    select invoice, coalesce(last_line.line_no, 0) + row_number() over (partition by invoice order by source_row),
+           stock_code, customer_id, country, quantity, price, sold_at
     from checked
+    left join last_line using (invoice)
     where cardinality(reasons) = 0 and not known
     returning 1
 ),

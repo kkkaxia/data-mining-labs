@@ -38,7 +38,7 @@ def start_empty(connection: psycopg.Connection) -> None:
 
 def load(connection: psycopg.Connection, export: Path, source: str) -> Run:
     """Loads one CSV file. Running it again with the same file adds nothing."""
-    # a client-side cursor, because load.sql has several statements with a parameter
+    # a client-side cursor, because the SQL files have several statements with a parameter
     with connection.transaction(), psycopg.ClientCursor(connection) as cursor:
         cursor.execute("truncate staging.line restart identity")
         with (
@@ -48,7 +48,7 @@ def load(connection: psycopg.Connection, export: Path, source: str) -> Run:
             while block := file.read(1 << 20):
                 copy.write(block)
         cursor.execute("analyze staging.line")
-        cursor.execute((SQL / "check.sql").read_text(encoding="utf-8"))
+        cursor.execute((SQL / "check.sql").read_text(encoding="utf-8"), {"source": source})
         cursor.execute("analyze checked")
         cursor.execute((SQL / "load.sql").read_text(encoding="utf-8"), {"source": source})
         while cursor.nextset():

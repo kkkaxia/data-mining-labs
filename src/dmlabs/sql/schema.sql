@@ -23,7 +23,7 @@ create table if not exists shop.customer (
 );
 create table if not exists shop.sale_line (
     invoice     text      not null,
-    line_no     integer   not null,
+    line_no     integer   not null, -- the order in which the lines of an invoice arrived
     stock_code  text      not null references shop.product,
     customer_id integer   references shop.customer,
     country     text,

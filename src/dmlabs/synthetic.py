@@ -78,6 +78,7 @@ FAULTS = {
     "price is not a number": ("price", "n/a"),
     "price is not above zero": ("price", "-1.50"),
     "date does not exist": ("sold_at", "2010-02-30 10:15"),
+    "customer number is not a whole number": ("customer_id", "12x46"),
     "sign does not match the invoice type": ("quantity", "flip"),
     "repeats an earlier line": ("", "copy"),
 }

@@ -139,7 +139,9 @@ def rules(ax) -> None:
 def loading(ax) -> None:
     results = report.load(LABS / "07_etl")
     first, again = results["shop"]["runs"]["second sheet"], results["shop"]["runs"]["second sheet again"]
-    headline(ax, f"{again['loaded']} rows", "added when the same file is loaded again")
+    planted = results["planted"]
+    headline(ax, f"{planted['refused for the planted reason']} of {planted['damaged']}",
+             f"lines damaged in {planted['kinds of damage']} known ways are refused")  # fmt: skip
     parts = (("loaded", kz.SERIES[0]), ("known", kz.QUIET), ("refused", kz.SERIES[1]))
     for y, run in ((1, first), (0, again)):
         start = 0
@@ -147,7 +149,14 @@ def loading(ax) -> None:
             ax.barh(y, run[part], left=start, height=0.6, color=color)
             start += run[part]
     ax.text(12_000, 1, f"first run: {first['loaded']:,} loaded", color="white", fontsize=13, va="center_baseline")
-    ax.text(12_000, 0, f"second run: {again['known']:,} known", color=kz.INK, fontsize=13, va="center_baseline")
+    ax.text(
+        12_000,
+        0,
+        f"second run: {again['loaded']} loaded, {again['known']:,} known",
+        color=kz.INK,
+        fontsize=13,
+        va="center_baseline",
+    )
     ax.set(xlim=(-32_000, 575_000), ylim=(-0.6, 3.6))
 
 

@@ -6,9 +6,17 @@ import pytest
 from dmlabs import data, etl, sales, synthetic
 
 
-def line(invoice="1", stock_code="20001", quantity="2", price="5.00", sold_at="2010-03-05 14:20", customer_id="7"):
+def line(
+    invoice="1",
+    stock_code="20001",
+    quantity="2",
+    price="5.00",
+    sold_at="2010-03-05 14:20",
+    customer_id="7",
+    country="Poland",
+):
     return {"invoice": invoice, "stock_code": stock_code, "description": "TEA", "quantity": quantity,
-            "sold_at": sold_at, "price": price, "customer_id": customer_id, "country": "Poland"}  # fmt: skip
+            "sold_at": sold_at, "price": price, "customer_id": customer_id, "country": country}  # fmt: skip
 
 
 def send(database, tmp_path, *lines, source="file") -> etl.Run:
@@ -22,7 +30,7 @@ def test_exactly_the_damaged_lines_are_refused(database, tmp_path, seed):
     assert (run.read, run.loaded, run.rejected) == (len(lines), len(truth), len(key))
     refused = etl.rejected(database, "export")
     assert refused.to_numpy().tolist() == key.to_numpy().tolist()
-    columns = ["invoice", "stock_code", "quantity", "price", "sold_at", "country"]
+    columns = ["invoice", "stock_code", "quantity", "price", "sold_at", "customer_id", "country"]
     stored, correct = (
         x[columns].sort_values(columns).reset_index(drop=True) for x in (etl.loaded(database), truth)
     )  # fmt: skip
@@ -65,6 +73,74 @@ def test_a_changed_line_of_a_stored_invoice_is_refused(database, tmp_path):
     send(database, tmp_path, line())
     assert send(database, tmp_path, line(quantity="3"), source="later") == etl.Run(1, 0, 0, 1)
     assert etl.rejected(database, "later")["reason"].tolist() == ["stored earlier with other values"]
+
+
+A, B, C = line(), line(stock_code="20002"), line(stock_code="20003")
+CHANGED = "stored earlier with other values"
+
+
+@pytest.mark.parametrize("change", [{"quantity": "3"}, {"price": "6"}, {"customer_id": "8"}, {"customer_id": ""},
+                                    {"country": "France"}, {"sold_at": "2010-03-06 14:20"}])  # fmt: skip
+@pytest.mark.parametrize("others", [[], [B], [A, B], [B, A, C]])
+def test_a_change_of_a_stored_product_is_refused_wherever_it_stands(database, tmp_path, change, others):
+    send(database, tmp_path, A, B)
+    send(database, tmp_path, *others, line(**change), source="later")
+    reason = "repeats an earlier line" if A in others and change.keys() & {"customer_id", "country"} else CHANGED
+    assert etl.rejected(database, "later")["reason"].tolist() == [reason]
+    stored = etl.loaded(database)
+    assert len(stored) == 2 + (C in others)
+    assert stored.query("stock_code == '20001'")[
+        ["quantity", "price", "customer_id", "country"]
+    ].to_numpy().tolist() == [[2, 5, 7, "Poland"]]
+
+
+def test_a_refused_change_stays_refused_when_it_is_sent_again(database, tmp_path):
+    send(database, tmp_path, A)
+    for _ in range(3):
+        assert send(database, tmp_path, A, line(quantity="3"), source="later") == etl.Run(2, 0, 1, 1)
+
+
+def test_a_new_product_of_a_stored_invoice_is_added_wherever_it_stands(database, tmp_path):
+    send(database, tmp_path, A, B)
+    assert send(database, tmp_path, C, A, B, source="later") == etl.Run(3, 1, 2, 0)
+    assert sorted(etl.loaded(database)["stock_code"]) == ["20001", "20002", "20003"]
+
+
+def test_a_repaired_line_may_stand_next_to_another_line_of_the_product(database, tmp_path):
+    send(database, tmp_path, A, line(quantity="3", price="n/a"))
+    assert send(database, tmp_path, line(quantity="4"), line(quantity="3")).rejected == 2  # A is missing: a change
+    send(database, tmp_path, A, line(quantity="3", price="n/a"))
+    assert send(database, tmp_path, A, line(quantity="3"), line(quantity="4")).rejected == 2  # one refused, two sent
+    send(database, tmp_path, A, line(quantity="3", price="n/a"))
+    assert send(database, tmp_path, A, line(quantity="3")) == etl.Run(2, 1, 1, 0)
+
+
+ODD = ["12346.0", "12x46", "-5", "ABC", "1e3", "12345678901", "5.123456", "nan", "NULL", "?", "0x1F", "٣",
+       "2010-03-05", "2010-03-05 14:20 BC", "2010-03-05 14:20+05", "05/03/2010 14:20", "2010-03-05T14:20"]  # fmt: skip
+
+
+@pytest.mark.parametrize("column", etl.COLUMNS)
+def test_no_value_becomes_empty_without_a_reason(database, tmp_path, column):
+    """Every odd value is either refused or stored as it was written."""
+    for value in ODD:
+        etl.start_empty(database)
+        if send(database, tmp_path, line() | {column: value}).rejected:
+            assert not etl.rejected(database, "file").empty
+            continue
+        query = f"select {column}::text from shop.sale_line join shop.product using (stock_code)"
+        stored = database.execute(query).fetchone()[0]
+        assert stored in (value, value.upper()) or float(stored) == float(value)
+
+
+def test_an_unreadable_customer_does_not_hide_the_readable_copy(database, tmp_path):
+    assert send(database, tmp_path, line(customer_id="12x46"), line()) == etl.Run(2, 1, 0, 1)
+    assert etl.loaded(database)["customer_id"].tolist() == [7]
+
+
+def test_a_description_that_comes_later_is_kept(database, tmp_path):
+    send(database, tmp_path, line() | {"description": ""})
+    send(database, tmp_path, line(invoice="2"), source="later")
+    assert database.execute("select description from shop.product").fetchone() == ("TEA",)
 
 
 def test_a_repaired_file_adds_only_the_missing_line(database, tmp_path):

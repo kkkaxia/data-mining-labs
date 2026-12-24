@@ -6,9 +6,9 @@ A text export goes into a landing table, is checked in SQL, and either reaches t
 
 ## What came out
 
-**Export with an answer key.** Five made-up exports have 30,036 lines, 1000 of them damaged in eight ways. Exactly these 1000 are refused, each for the
-planted reason. The other 29,036 are loaded, although half of them are written in another way: decimal comma, date with dots, spaces, small letters.
-This shows that the rules work as intended. It does not say how many errors a real file has.
+**Export with an answer key.** Five made-up exports have 30,036 lines, 1125 of them damaged in nine ways. Exactly these 1125 are refused, each for the
+planted reason. The other 28,911 are loaded, although half of them are written in another way: decimal comma, date with dots, spaces, small letters.
+This shows that the rules work for the kinds of damage they were written for. It does not say how many errors a real file has.
 
 **Online Retail II.** The two sheets are sent as two files, then the second one again.
 
@@ -20,15 +20,31 @@ This shows that the rules work as intended. It does not say how many errors a re
 
 - The days that are in both sheets are recognised, although the lines of an invoice come in a different order in the second one.
 - Revenue counted by the database, 18,925,714.33 pounds, equals the one from [lab 1](../01_transactions/README.md), which pandas counted in another way.
-- **What the checks do not see.** In another export 25 prices lost their decimal point, 2.55 became 255. All 25 were loaded, because each line looks correct on
-  its own. Finding them needs a comparison with earlier prices of the product.
+
+**What the checks do not see.** In five more exports 25 lines were damaged so that each still looks correct on its own. None of them was refused:
+
+| Damage | refused, of 25 |
+|---|---:|
+| lost decimal point, 2.55 as 255 | 0 |
+| comma for thousands, 1,234 read as 1.234 | 0 |
+| year 2999 | 0 |
+| day and month swapped | 0 |
+| code of a product that does not exist | 0 |
+
+Finding these needs a list of products, earlier prices, or a range of dates that the file should cover.
 
 ## Rules
 
 - Every column lands as text, so no line is lost before it is checked. A refused line keeps all its reasons and the original text.
+- A value that cannot be read is a reason to refuse the line. It is never replaced with an empty one, also in columns that may be empty, such as the customer number.
 - One file is one transaction. If anything fails, the database stays as it was.
-- A line of a stored invoice with other values is refused instead of silently replaced.
-- When a repaired file is sent again, only the repaired lines are added.
+- The same line sent again, in any order, is known. The customer and the country are compared too.
+- A stored invoice may get a product that it did not have.
+- Other values for a product that the stored invoice already has are refused as a change, wherever the line stands in the file. If the unchanged line is in the same
+  file and only the customer or the country differs, the reason is "repeats an earlier line".
+- One exception makes repairs possible. When a file is sent again under the same name, it may bring as many more lines of a product as were refused from it before, if all stored lines of
+  this product are still there.
+- The description belongs to the product, not to the line. The first file that has one decides, later ones do not change it.
 
 ## Code
 

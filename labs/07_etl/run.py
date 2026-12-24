@@ -16,11 +16,19 @@ from dmlabs import style as kz
 
 HERE = Path(__file__).parent
 SHOPS = 5
+UNSEEN = 25  # lines damaged in every way that the checks do not notice
 
 
 def planted(connection, folder: Path) -> dict:
     """Made-up exports with an answer key: refused lines must be the damaged ones, for the planted reason."""
-    totals = {"exports": SHOPS, "lines": 0, "damaged": 0, "refused": 0, "refused for the planted reason": 0}
+    totals = {
+        "exports": SHOPS,
+        "kinds of damage": len(synthetic.FAULTS),
+        "lines": 0,
+        "damaged": 0,
+        "refused": 0,
+        "refused for the planted reason": 0,
+    }
     totals |= {"correct lines": 0, "correct lines loaded": 0, "added by a second run": 0}
     for seed in range(SHOPS):
         lines, key, truth = synthetic.text_export(np.random.default_rng(seed))
@@ -38,15 +46,28 @@ def planted(connection, folder: Path) -> dict:
     return totals
 
 
-def unseen(connection, folder: Path, count: int = 25) -> dict[str, int]:
-    """Prices without their decimal point, 2.55 as 255: each line looks correct, so the checks let it through."""
-    rng = np.random.default_rng(0)
-    rows = synthetic.shop(rng)
-    picked = rng.choice(len(rows), count, replace=False)
-    rows.loc[picked, "price"] *= 100
-    export = etl.write_export(rows.assign(sold_at=rows["sold_at"].dt.strftime("%Y-%m-%d %H:%M")), folder / "unseen.csv")
-    etl.start_empty(connection)
-    return {"damaged": count, "refused": etl.load(connection, export, "unseen").rejected}
+def unseen(connection, folder: Path) -> dict:
+    """Damage that leaves every line looking correct. Each kind is planted alone in the same shop."""
+    refused = {}
+    for name in ("decimal point lost", "comma for thousands", "year 2999", "day and month swapped", "unknown code"):
+        rng = np.random.default_rng(0)
+        rows = synthetic.shop(rng)
+        text = rows.assign(sold_at=rows["sold_at"].dt.strftime("%Y-%m-%d %H:%M"), price=rows["price"].astype(str))
+        day, month = rows["sold_at"].dt.day, rows["sold_at"].dt.month
+        picked = rng.choice(rows.index[(day <= 12) & (day != month)], UNSEEN, replace=False)
+        if name == "decimal point lost":  # 2.55 as 255
+            text.loc[picked, "price"] = (rows.loc[picked, "price"] * 100).round().astype(int).astype(str)
+        elif name == "comma for thousands":  # 1234 pounds as 1,234, which is read as 1.234
+            text.loc[picked, "price"] = [f"1,{number}" for number in rng.integers(100, 1000, UNSEEN)]
+        elif name == "year 2999":
+            text.loc[picked, "sold_at"] = "2999" + text.loc[picked, "sold_at"].str[4:]
+        elif name == "day and month swapped":
+            text.loc[picked, "sold_at"] = rows.loc[picked, "sold_at"].dt.strftime("%Y-%d-%m %H:%M")
+        else:
+            text.loc[picked, "stock_code"] = "99999"
+        etl.start_empty(connection)
+        refused[name] = etl.load(connection, etl.write_export(text, folder / "unseen.csv"), "unseen").rejected
+    return {"damaged in each way": UNSEEN, "refused": refused}
 
 
 def shop(connection, folder: Path) -> dict:
@@ -105,7 +126,7 @@ def figure(found: dict) -> None:
 def main() -> None:
     kz.use()
     with etl.connect() as connection, tempfile.TemporaryDirectory() as folder:
-        results = {"planted": planted(connection, Path(folder)), "lost decimal point": unseen(connection, Path(folder))}
+        results = {"planted": planted(connection, Path(folder)), "not noticed": unseen(connection, Path(folder))}
         results["shop"] = shop(connection, Path(folder))
     figure(results["shop"])
     report.save(HERE, results)

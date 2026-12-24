@@ -1,17 +1,24 @@
 {
   "planted": {
     "exports": 5,
+    "kinds of damage": 9,
     "lines": 30036,
-    "damaged": 1000,
-    "refused": 1000,
-    "refused for the planted reason": 1000,
-    "correct lines": 29036,
-    "correct lines loaded": 29036,
+    "damaged": 1125,
+    "refused": 1125,
+    "refused for the planted reason": 1125,
+    "correct lines": 28911,
+    "correct lines loaded": 28911,
     "added by a second run": 0
   },
-  "lost decimal point": {
-    "damaged": 25,
-    "refused": 0
+  "not noticed": {
+    "damaged in each way": 25,
+    "refused": {
+      "decimal point lost": 0,
+      "comma for thousands": 0,
+      "year 2999": 0,
+      "day and month swapped": 0,
+      "unknown code": 0
+    }
   },
   "shop": {
     "runs": {
