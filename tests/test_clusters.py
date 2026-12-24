@@ -26,14 +26,31 @@ def test_the_score_without_noise_does_not_see_lost_points():
     assert clusters.silhouette_with_noise(points, np.zeros(6, int)) is None
 
 
-def test_a_cloud_without_groups_keeps_the_columns_and_the_correlation():
+def test_a_cloud_with_the_same_columns_keeps_their_values_and_the_correlation():
     rng = np.random.default_rng(0)
     first = rng.exponential(size=3000)
     points = np.column_stack([first, first + rng.exponential(size=3000)])
-    cloud = clusters.cloud_without_groups(points, rng)
+    cloud = clusters.cloud_with_same_columns(points, rng)
     np.testing.assert_array_equal(np.sort(cloud, axis=0), np.sort(points, axis=0))
     ranks = [np.corrcoef(x.argsort(axis=0).argsort(axis=0).T)[0, 1] for x in (points, cloud)]
     assert ranks[1] == pytest.approx(ranks[0], abs=0.03)
+
+
+def test_a_normal_cloud_keeps_the_means_and_the_covariance():
+    rng = np.random.default_rng(0)
+    points, _ = synthetic.groups("round", rng, size=20_000)
+    cloud = clusters.normal_cloud(points, rng)
+    assert cloud.mean(axis=0) == pytest.approx(points.mean(axis=0), abs=0.05)
+    np.testing.assert_allclose(np.cov(cloud.T), np.cov(points.T), atol=0.08)
+
+
+def test_groups_visible_in_single_columns_survive_in_the_cloud_with_the_same_columns():
+    """Why one kind of cloud is not enough: four clumps at the corners stay four clumps."""
+    rng = np.random.default_rng(0)
+    points = rng.choice([-5.0, 5.0], (800, 2)) + rng.normal(0, 0.3, (800, 2))
+    same, normal = (cloud(points, rng) for cloud in clusters.CLOUDS.values())
+    assert clusters.stability(same, 4, rng) == 1
+    assert clusters.stability(normal, 4, rng) < 0.9
 
 
 def test_separate_groups_come_out_again_and_noise_does_not():

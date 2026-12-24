@@ -64,6 +64,9 @@ def second_year(clean: pd.DataFrame) -> tuple[list[tuple[rules.Rule, rules.Rule]
         "after leaving out longer versions": len(kept),
         "with a product no longer sold": len(kept) - len(pairs),
         "still at least 0.5": sum(again.confidence >= CONFIDENCE for _, again in pairs),
+        "still above both thresholds": sum(
+            again.confidence >= CONFIDENCE and again.support >= SUPPORT for _, again in pairs
+        ),
         "lift still above 1": sum(again.lift > 1 for _, again in pairs),
         "by confidence in the first year": bands,
         "rules in shuffled baskets": len(rules.rules(mixed, CONFIDENCE)),
@@ -79,7 +82,9 @@ def figure(pairs: list[tuple[rules.Rule, rules.Rule]], bands: dict) -> None:
     left.axhline(CONFIDENCE, color=kz.QUIET, linewidth=1)
     for group, color in ((holds, kz.SERIES[0]), (~holds, kz.SERIES[1])):
         left.scatter(before[group], after[group], s=18, color=color, alpha=0.75, linewidths=0)
-    left.annotate(f"{holds.sum()} rules still reach 0.5", (0.505, 0.95), color=kz.SERIES[0])
+    common = sum(again.confidence >= CONFIDENCE and again.support >= SUPPORT for _, again in pairs)
+    left.annotate(f"{holds.sum()} rules still reach 0.5,\n{common} also a support of 1%", (0.505, 0.98),
+                  color=kz.SERIES[0], va="top")  # fmt: skip
     left.annotate(f"{(~holds).sum()} do not", (0.8, 0.3), color=kz.SERIES[1])
     left.annotate("no change", (0.885, 0.93), color=kz.MUTED, ha="right", fontsize=10)
     left.set(
@@ -91,7 +96,7 @@ def figure(pairs: list[tuple[rules.Rule, rules.Rule]], bands: dict) -> None:
     right.set_title("still at least 0.5 a year later, by first confidence", loc="left", fontsize=11, color=kz.MUTED)
     kz.heading(
         fig,
-        "Rules just above the threshold often drop below it a year later",
+        "Rules just above the confidence threshold often drop below it a year later",
         f"Online Retail II. Rules with support of at least 1% and confidence of at least 50% in the first year, "
         f"{len(pairs)} of them.",
         x=left.get_position().x0,

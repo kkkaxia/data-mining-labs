@@ -13,9 +13,6 @@ class Components:
     share: np.ndarray  # part of the variance along each direction
     mean: np.ndarray
 
-    def transform(self, points: np.ndarray) -> np.ndarray:
-        return (points - self.mean) @ self.directions.T
-
 
 def fit(points: np.ndarray) -> Components:
     """Directions of the largest variance are the eigenvectors of the covariance matrix."""

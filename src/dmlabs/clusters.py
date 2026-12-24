@@ -50,16 +50,25 @@ def stability(points: np.ndarray, k: int, rng: np.random.Generator, rounds: int 
     return float(np.mean(scores))
 
 
-def cloud_without_groups(points: np.ndarray, rng: np.random.Generator) -> np.ndarray:
-    """One cloud in which every column has the values of the original and the columns are correlated in the same way.
+def cloud_with_same_columns(points: np.ndarray, rng: np.random.Generator) -> np.ndarray:
+    """The same values in every column and nearly the same correlation, but the columns are combined anew.
 
-    Any groups found in it come from the method, so it answers the question "would this come out anyway?".
+    A clump in a single column stays, for example the many customers with one invoice. Groups that can be seen in single
+    columns therefore survive in part. What is lost is any special combination of the columns.
     """
     size = len(points)
     normal = norm.ppf((rankdata(points, axis=0) - 0.5) / size)
     cloud = rng.multivariate_normal(np.zeros(points.shape[1]), np.corrcoef(normal.T), size, method="cholesky")
     order = cloud.argsort(axis=0).argsort(axis=0)
     return np.take_along_axis(np.sort(points, axis=0), order, axis=0)
+
+
+def normal_cloud(points: np.ndarray, rng: np.random.Generator) -> np.ndarray:
+    """One smooth normal cloud with the means and the covariance of the points: no groups and no clumps."""
+    return rng.multivariate_normal(points.mean(axis=0), np.cov(points.T), len(points), method="cholesky")
+
+
+CLOUDS = {"same columns": cloud_with_same_columns, "one normal cloud": normal_cloud}
 
 
 def silhouette_without_noise(points: np.ndarray, labels: np.ndarray) -> float | None:

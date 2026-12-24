@@ -13,13 +13,6 @@ def test_agrees_with_scikit_learn():
     np.testing.assert_allclose(np.abs(ours.directions), np.abs(theirs.components_), atol=1e-9)
 
 
-def test_new_coordinates_are_not_correlated():
-    points = synthetic.ellipse(np.random.default_rng(0), 30)
-    moved = pca.fit(points).transform(points)
-    assert moved.mean(axis=0) == pytest.approx([0, 0], abs=1e-12)
-    assert np.cov(moved.T)[0, 1] == pytest.approx(0, abs=1e-12)
-
-
 def test_direction_has_no_sign():
     assert pca.angle(np.array([1, 1])) == pytest.approx(45)
     assert pca.angle(np.array([-1, -1])) == pytest.approx(45)

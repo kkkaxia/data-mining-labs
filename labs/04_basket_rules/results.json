@@ -35,6 +35,7 @@
     "after leaving out longer versions": 293,
     "with a product no longer sold": 2,
     "still at least 0.5": 209,
+    "still above both thresholds": 164,
     "lift still above 1": 291,
     "by confidence in the first year": {
       "0.5 to 0.55": {

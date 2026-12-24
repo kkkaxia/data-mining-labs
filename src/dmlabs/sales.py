@@ -19,7 +19,10 @@ def is_return(rows: pd.DataFrame) -> pd.Series:
 
 
 def is_product(rows: pd.DataFrame) -> pd.Series:
-    """Goods have a code that starts with five digits. The rest is postage, fees, corrections and vouchers."""
+    """Goods have a code that starts with five digits. The rest is mostly postage, fees, corrections and vouchers.
+
+    A few real products have other codes (DCGS..., SP1002, PADS) and are left out as well: 144 lines, 1133 pounds.
+    """
     return rows["stock_code"].str.match(r"\d{5}")
 
 

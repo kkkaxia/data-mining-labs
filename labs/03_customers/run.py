@@ -14,45 +14,58 @@ from dmlabs import style as kz
 HERE = Path(__file__).parent
 LAST = "2011-06-01"
 K, SIZES = 4, list(range(2, 9))
-CLOUDS = 20  # clouds without groups for every number of groups
-REPEATS = 5  # how many times the stability of the real customers is measured
-CONTROL = {"spread": [1.0, 2.0, 2.5], "sets": 10, "clouds": 10}  # planted groups, to see if the comparison works at all
+CLOUDS = 40  # clouds of each kind for every number of groups and every date
+REPEATS = 20  # how many times the stability of the real customers is measured
+CONTROL = {
+    "spread": [0.6, 1.0, 2.0, 2.5],
+    "sets": 10,
+    "clouds": 10,
+}  # planted groups, to see if the comparison works at all
 
 
-def is_it_there(points: np.ndarray) -> dict[str, dict[str, float]]:
-    """Stability of k-means on the customers, and on clouds with the same columns but without groups."""
-    found = {}
-    for k in SIZES:
-        real = np.mean([clusters.stability(points, k, np.random.default_rng(seed)) for seed in range(REPEATS)])
+def compare(points: np.ndarray, k: int) -> dict:
+    """Stability of k-means on the customers and on two kinds of clouds without a special combination of the columns."""
+    real = np.mean([clusters.stability(points, k, np.random.default_rng(seed)) for seed in range(REPEATS)])
+    found = {"customers": real}
+    for name, cloud in clusters.CLOUDS.items():
         rng = np.random.default_rng(k)
-        clouds = [clusters.stability(clusters.cloud_without_groups(points, rng), k, rng) for _ in range(CLOUDS)]
-        found[str(k)] = {
-            "customers": real,
-            "clouds, mean": np.mean(clouds),
-            "clouds, lowest": min(clouds),
-            "clouds, highest": max(clouds),
-            "clouds at least as stable": int(np.sum(np.array(clouds) >= real)),
+        values = [clusters.stability(cloud(points, rng), k, rng) for _ in range(CLOUDS)]
+        found[name] = {
+            "mean": np.mean(values),
+            "lowest": min(values),
+            "highest": max(values),
+            "at least as stable": int(np.sum(np.array(values) >= real)),
         }
     return found
 
 
-def notices_planted_groups() -> dict[str, dict[str, float]]:
+def notices_planted_groups() -> dict:
     """The same comparison where three groups are really there: how often do they beat every cloud?"""
     found = {}
     for spread in CONTROL["spread"]:
-        beaten, right = 0, []
+        beaten, right = dict.fromkeys(clusters.CLOUDS, 0), []
+        shape = {name: [] for name in ("planted groups", *clusters.CLOUDS)}
         for seed in range(CONTROL["sets"]):
             rng = np.random.default_rng(seed)
             points, truth = synthetic.groups("round", rng, size=400, spread=spread)
             points = clusters.standardize(points)
             real = clusters.stability(points, 3, rng)
-            clouds = [
-                clusters.stability(clusters.cloud_without_groups(points, rng), 3, rng) for _ in range(CONTROL["clouds"])
-            ]
-            beaten += real > max(clouds)
+            shape["planted groups"].append(silhouette(points))
+            for name, cloud in clusters.CLOUDS.items():
+                clouds = [cloud(points, rng) for _ in range(CONTROL["clouds"])]
+                beaten[name] += real > max(clusters.stability(rival, 3, rng) for rival in clouds)
+                shape[name].append(silhouette(clouds[0]))
             right.append(clusters.adjusted_rand(truth, clusters.kmeans(points, 3).labels_))
-        found[f"spread {spread}"] = {"sets that beat every cloud": beaten, "k-means against the truth": np.mean(right)}
+        found[f"spread {spread}"] = {
+            "sets that beat every cloud": beaten,
+            "silhouette of three groups": {name: np.mean(values) for name, values in shape.items()},
+            "k-means against the truth": np.mean(right),
+        }
     return {"sets": CONTROL["sets"], "clouds per set": CONTROL["clouds"], **found}
+
+
+def silhouette(points: np.ndarray) -> float:
+    return clusters.silhouette_without_noise(points, clusters.kmeans(points, 3).labels_)
 
 
 def against_ranking() -> dict[str, dict[str, float]]:
@@ -102,24 +115,25 @@ def figure(table, labels: np.ndarray, groups: list[dict], there: dict) -> None:
         left.text(0.05, y, text, transform=left.transAxes, va="center_baseline", fontsize=10)
 
     x = np.array(SIZES)
-    low, high = ([there[str(k)][f"clouds, {end}"] for k in SIZES] for end in ("lowest", "highest"))
-    right.vlines(x, low, high, color=kz.QUIET, linewidth=11, alpha=0.6)
-    right.plot(
-        x, [there[str(k)]["clouds, mean"] for k in SIZES], "_", color=kz.MUTED, markersize=13, markeredgewidth=1.8
-    )
+    names = {"same columns": "same values in each column,\nsame correlation", "one normal cloud": "one normal cloud"}
+    kinds = list(zip(names, (kz.MUTED, kz.QUIET), (-0.17, 0.17), strict=True))
+    for name, color, shift in kinds:
+        low, high, mean = ([there[str(k)][name][end] for k in SIZES] for end in ("lowest", "highest", "mean"))
+        right.vlines(x + shift, low, high, color=color, linewidth=7, alpha=0.6)
+        right.plot(x + shift, mean, "_", color=kz.INK, markersize=9, markeredgewidth=1.8)
     right.plot(x, [there[str(k)]["customers"] for k in SIZES], "o", color=kz.SERIES[1])
-    right.set(xlabel="number of groups", ylabel="stability (adjusted Rand index)", ylim=(0.5, 1.02), xticks=x)
+    right.set(xlabel="number of groups", ylabel="stability (adjusted Rand index)", ylim=(0.3, 1.02), xticks=x)
     right.grid(axis="y")
-    right.annotate("customers", (2.1, 0.62), xytext=(12, 0), textcoords="offset points", va="center_baseline")
-    right.plot(2.1, 0.62, "o", color=kz.SERIES[1])
-    right.annotate(
-        "20 clouds without groups", (2.1, 0.56), xytext=(12, 0), textcoords="offset points", va="center_baseline"
-    )
-    right.vlines(2.1, 0.542, 0.578, color=kz.QUIET, linewidth=11, alpha=0.6)
+    text = {"xytext": (12, 0), "textcoords": "offset points", "va": "center_baseline", "fontsize": 10}
+    right.plot(1.9, 0.53, "o", color=kz.SERIES[1])
+    right.annotate("customers", (1.9, 0.53), **text)
+    for (name, color, _), y in zip(kinds, (0.45, 0.36), strict=True):
+        right.vlines(1.9, y - 0.02, y + 0.02, color=color, linewidth=7, alpha=0.6)
+        right.annotate(names[name], (1.9, y), **text)
     kz.heading(
         fig,
-        "Four groups of customers look stable, but so do clouds without any groups",
-        "Stability: groups found on random halves of the customers, compared with the groups found on all of them.",
+        "Four groups are more stable than a normal cloud, but not than clouds with the same columns",
+        f"Stability: groups from random halves compared with the groups from everybody. {CLOUDS} clouds of each kind.",
         x=left.get_position().x0,
         y=0.96,
     )
@@ -131,7 +145,9 @@ def main() -> None:
     table = data.customer_snapshots()[LAST]
     labels = groups_of(table)
     groups = customers.describe(table, labels, table["later"])
-    there = is_it_there(customers.scale(table))
+    there = {str(k): compare(customers.scale(table), k) for k in SIZES}
+    dates = {day: compare(customers.scale(known), K) for day, known in data.customer_snapshots().items() if day != LAST}
+    dates[LAST] = there[str(K)]
     figure(table, labels, groups, there)
     for group in groups:
         del group["label"]
@@ -139,8 +155,11 @@ def main() -> None:
         HERE,
         {
             "date": LAST,
+            "customers with one invoice": (table["frequency"] == 1).mean(),
             "groups": groups,
+            "clouds of each kind": CLOUDS,
             "stability": there,
+            "stability of four groups by date": dates,
             "planted groups": notices_planted_groups(),
             "against a ranking": against_ranking(),
         },
