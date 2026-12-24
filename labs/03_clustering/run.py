@@ -45,6 +45,25 @@ def compare(kind: str) -> dict:
     }
 
 
+def step_by_step(kind: str) -> dict:
+    """k-means on the first set of points, from the start with the most steps. animate.py draws the same run."""
+    points, truth = synthetic.groups(kind, np.random.default_rng(0))
+    points = clusters.standardize(points)
+    runs = clusters.kmeans_runs(points, truth.max() + 1)
+    longest = max(runs, key=len)
+    kept = clusters.kmeans(points, truth.max() + 1).labels_
+    return {
+        "sum of squares": [step.inertia for step in longest],
+        "adjusted Rand": [clusters.adjusted_rand(truth, step.labels) for step in longest],
+        "points": len(points),
+        "points in the wrong group": int(clusters.in_wrong_group(truth, longest[-1].labels).sum()),
+        "starts": len(runs),
+        "starts that end in the groups of scikit-learn": sum(
+            clusters.adjusted_rand(kept, run[-1].labels) == 1 for run in runs
+        ),
+    }
+
+
 def random_starts() -> dict[int, float]:
     """In how many of 200 runs k-means finds all 25 separate groups, by the number of random starts."""
     points, truth = synthetic.grid_of_groups(np.random.default_rng(0), side=5)
@@ -95,7 +114,16 @@ def main() -> None:
     kz.use()
     results = {kind: compare(kind) for kind in KINDS}
     figure(results)
-    report.save(HERE, {"sets": SETS, "eps": EPS, **results, "25 groups found, by random starts": random_starts()})
+    report.save(
+        HERE,
+        {
+            "sets": SETS,
+            "eps": EPS,
+            **results,
+            "25 groups found, by random starts": random_starts(),
+            "step by step": {kind: step_by_step(kind) for kind in ("round", "two moons")},
+        },
+    )
 
 
 if __name__ == "__main__":
