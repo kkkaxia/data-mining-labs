@@ -1,0 +1,357 @@
+{
+  "date": "2011-06-01",
+  "customers with one invoice": 0.3127,
+  "groups": [
+    {
+      "customers": 761,
+      "median recency": 19.0,
+      "median frequency": 13.0,
+      "median monetary": 4854.14,
+      "came back": 0.9264,
+      "share of later revenue": 0.6761
+    },
+    {
+      "customers": 1424,
+      "median recency": 174.0,
+      "median frequency": 4.0,
+      "median monetary": 1358.085,
+      "came back": 0.5765,
+      "share of later revenue": 0.1829
+    },
+    {
+      "customers": 718,
+      "median recency": 22.0,
+      "median frequency": 3.0,
+      "median monetary": 715.055,
+      "came back": 0.6657,
+      "share of later revenue": 0.0837
+    },
+    {
+      "customers": 1990,
+      "median recency": 238.5,
+      "median frequency": 1.0,
+      "median monetary": 282.585,
+      "came back": 0.2724,
+      "share of later revenue": 0.0572
+    }
+  ],
+  "clouds of each kind": 40,
+  "stability": {
+    "2": {
+      "customers": 0.974,
+      "same columns": {
+        "mean": 0.9718,
+        "lowest": 0.9481,
+        "highest": 0.9871,
+        "at least as stable": 17
+      },
+      "one normal cloud": {
+        "mean": 0.9696,
+        "lowest": 0.94,
+        "highest": 0.9893,
+        "at least as stable": 16
+      }
+    },
+    "3": {
+      "customers": 0.9092,
+      "same columns": {
+        "mean": 0.9367,
+        "lowest": 0.8948,
+        "highest": 0.9703,
+        "at least as stable": 37
+      },
+      "one normal cloud": {
+        "mean": 0.9348,
+        "lowest": 0.8221,
+        "highest": 0.9645,
+        "at least as stable": 37
+      }
+    },
+    "4": {
+      "customers": 0.9468,
+      "same columns": {
+        "mean": 0.9432,
+        "lowest": 0.9122,
+        "highest": 0.9645,
+        "at least as stable": 20
+      },
+      "one normal cloud": {
+        "mean": 0.8809,
+        "lowest": 0.7718,
+        "highest": 0.9455,
+        "at least as stable": 0
+      }
+    },
+    "5": {
+      "customers": 0.8741,
+      "same columns": {
+        "mean": 0.8943,
+        "lowest": 0.7896,
+        "highest": 0.9425,
+        "at least as stable": 32
+      },
+      "one normal cloud": {
+        "mean": 0.7412,
+        "lowest": 0.4994,
+        "highest": 0.9299,
+        "at least as stable": 6
+      }
+    },
+    "6": {
+      "customers": 0.8902,
+      "same columns": {
+        "mean": 0.9005,
+        "lowest": 0.8346,
+        "highest": 0.9538,
+        "at least as stable": 26
+      },
+      "one normal cloud": {
+        "mean": 0.7949,
+        "lowest": 0.6086,
+        "highest": 0.918,
+        "at least as stable": 9
+      }
+    },
+    "7": {
+      "customers": 0.6929,
+      "same columns": {
+        "mean": 0.8307,
+        "lowest": 0.7125,
+        "highest": 0.915,
+        "at least as stable": 40
+      },
+      "one normal cloud": {
+        "mean": 0.7371,
+        "lowest": 0.5353,
+        "highest": 0.8915,
+        "at least as stable": 28
+      }
+    },
+    "8": {
+      "customers": 0.7999,
+      "same columns": {
+        "mean": 0.7842,
+        "lowest": 0.5422,
+        "highest": 0.9134,
+        "at least as stable": 23
+      },
+      "one normal cloud": {
+        "mean": 0.7265,
+        "lowest": 0.5674,
+        "highest": 0.8479,
+        "at least as stable": 5
+      }
+    }
+  },
+  "stability of four groups by date": {
+    "2010-06-01": {
+      "customers": 0.8842,
+      "same columns": {
+        "mean": 0.8941,
+        "lowest": 0.8276,
+        "highest": 0.9369,
+        "at least as stable": 28
+      },
+      "one normal cloud": {
+        "mean": 0.8679,
+        "lowest": 0.7406,
+        "highest": 0.9309,
+        "at least as stable": 17
+      }
+    },
+    "2010-09-01": {
+      "customers": 0.9364,
+      "same columns": {
+        "mean": 0.917,
+        "lowest": 0.8593,
+        "highest": 0.957,
+        "at least as stable": 7
+      },
+      "one normal cloud": {
+        "mean": 0.8636,
+        "lowest": 0.7332,
+        "highest": 0.9477,
+        "at least as stable": 1
+      }
+    },
+    "2010-12-01": {
+      "customers": 0.927,
+      "same columns": {
+        "mean": 0.9148,
+        "lowest": 0.8626,
+        "highest": 0.959,
+        "at least as stable": 7
+      },
+      "one normal cloud": {
+        "mean": 0.8939,
+        "lowest": 0.8196,
+        "highest": 0.9458,
+        "at least as stable": 6
+      }
+    },
+    "2011-03-01": {
+      "customers": 0.9511,
+      "same columns": {
+        "mean": 0.8786,
+        "lowest": 0.7965,
+        "highest": 0.9654,
+        "at least as stable": 2
+      },
+      "one normal cloud": {
+        "mean": 0.8891,
+        "lowest": 0.7915,
+        "highest": 0.9534,
+        "at least as stable": 1
+      }
+    },
+    "2011-06-01": {
+      "customers": 0.9468,
+      "same columns": {
+        "mean": 0.9432,
+        "lowest": 0.9122,
+        "highest": 0.9645,
+        "at least as stable": 20
+      },
+      "one normal cloud": {
+        "mean": 0.8809,
+        "lowest": 0.7718,
+        "highest": 0.9455,
+        "at least as stable": 0
+      }
+    }
+  },
+  "planted groups": {
+    "sets": 10,
+    "clouds per set": 10,
+    "spread 0.6": {
+      "sets that beat every cloud": {
+        "same columns": 10,
+        "one normal cloud": 10
+      },
+      "silhouette of three groups": {
+        "planted groups": 0.7184,
+        "same columns": 0.4783,
+        "one normal cloud": 0.3347
+      },
+      "k-means against the truth": 0.999
+    },
+    "spread 1.0": {
+      "sets that beat every cloud": {
+        "same columns": 10,
+        "one normal cloud": 10
+      },
+      "silhouette of three groups": {
+        "planted groups": 0.5392,
+        "same columns": 0.4102,
+        "one normal cloud": 0.3346
+      },
+      "k-means against the truth": 0.8876
+    },
+    "spread 2.0": {
+      "sets that beat every cloud": {
+        "same columns": 8,
+        "one normal cloud": 9
+      },
+      "silhouette of three groups": {
+        "planted groups": 0.3688,
+        "same columns": 0.3477,
+        "one normal cloud": 0.3348
+      },
+      "k-means against the truth": 0.3935
+    },
+    "spread 2.5": {
+      "sets that beat every cloud": {
+        "same columns": 5,
+        "one normal cloud": 6
+      },
+      "silhouette of three groups": {
+        "planted groups": 0.3487,
+        "same columns": 0.3408,
+        "one normal cloud": 0.3349
+      },
+      "k-means against the truth": 0.2643
+    }
+  },
+  "against a ranking": {
+    "2010-06-01": {
+      "customers": 2670,
+      "in the best group": 316,
+      "best group": {
+        "share of later revenue": 0.5356,
+        "came back": 0.9684
+      },
+      "spent the most": {
+        "share of later revenue": 0.5605,
+        "came back": 0.9114
+      },
+      "bought most often": {
+        "share of later revenue": 0.5267,
+        "came back": 0.9525
+      }
+    },
+    "2010-09-01": {
+      "customers": 3287,
+      "in the best group": 470,
+      "best group": {
+        "share of later revenue": 0.5777,
+        "came back": 0.9426
+      },
+      "spent the most": {
+        "share of later revenue": 0.6093,
+        "came back": 0.8872
+      },
+      "bought most often": {
+        "share of later revenue": 0.5474,
+        "came back": 0.934
+      }
+    },
+    "2010-12-01": {
+      "customers": 4224,
+      "in the best group": 705,
+      "best group": {
+        "share of later revenue": 0.6543,
+        "came back": 0.9078
+      },
+      "spent the most": {
+        "share of later revenue": 0.6884,
+        "came back": 0.8454
+      },
+      "bought most often": {
+        "share of later revenue": 0.6128,
+        "came back": 0.8823
+      }
+    },
+    "2011-03-01": {
+      "customers": 4497,
+      "in the best group": 631,
+      "best group": {
+        "share of later revenue": 0.6543,
+        "came back": 0.9081
+      },
+      "spent the most": {
+        "share of later revenue": 0.6889,
+        "came back": 0.8574
+      },
+      "bought most often": {
+        "share of later revenue": 0.6011,
+        "came back": 0.87
+      }
+    },
+    "2011-06-01": {
+      "customers": 4893,
+      "in the best group": 761,
+      "best group": {
+        "share of later revenue": 0.6761,
+        "came back": 0.9264
+      },
+      "spent the most": {
+        "share of later revenue": 0.704,
+        "came back": 0.866
+      },
+      "bought most often": {
+        "share of later revenue": 0.6506,
+        "came back": 0.8975
+      }
+    }
+  }
+}
