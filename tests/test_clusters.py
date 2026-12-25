@@ -17,6 +17,30 @@ def test_adjusted_rand_agrees_with_scikit_learn():
         assert clusters.adjusted_rand(first, second) == pytest.approx(adjusted_rand_score(first, second), abs=1e-12)
 
 
+def test_steps_of_k_means_by_hand():
+    points = np.array([[0.0], [2.0], [6.0], [8.0]])
+    first, second, last = clusters.kmeans_steps(points, np.array([[0.0], [2.0]]))
+    assert (first.labels.tolist(), first.inertia) == ([0, 1, 1, 1], 16 + 36)
+    assert (second.centers.ravel().tolist(), second.labels.tolist()) == ([0, 16 / 3], [0, 0, 1, 1])
+    assert (last.centers.ravel().tolist(), last.labels.tolist(), last.inertia) == ([1, 7], [0, 0, 1, 1], 4)
+
+
+@pytest.mark.parametrize("kind", ["round", "two moons"])
+def test_the_steps_end_where_scikit_learn_ends(kind):
+    points, truth = synthetic.groups(kind, np.random.default_rng(0))
+    points = clusters.standardize(points)
+    runs, kept = clusters.kmeans_runs(points, truth.max() + 1), clusters.kmeans(points, truth.max() + 1)
+    assert min(run[-1].inertia for run in runs) == pytest.approx(kept.inertia_)
+    for run in runs:
+        sums = [step.inertia for step in run]
+        assert sums == sorted(sums, reverse=True)
+
+
+def test_points_in_the_wrong_group_by_hand():
+    truth, labels = np.array([0, 0, 0, 1, 1]), np.array([1, 1, 0, 0, 0])
+    assert clusters.in_wrong_group(truth, labels).tolist() == [False, False, True, False, False]
+
+
 def test_the_score_without_noise_does_not_see_lost_points():
     points = np.array([[0, 0], [0, 1], [9, 0], [9, 1], [50, 50], [70, 20]], float)
     labels = np.array([0, 0, 1, 1, clusters.NOISE, clusters.NOISE])

@@ -2,9 +2,12 @@
 
 from __future__ import annotations
 
+from typing import NamedTuple
+
 import numpy as np
+from scipy.optimize import linear_sum_assignment
 from scipy.stats import norm, rankdata
-from sklearn.cluster import DBSCAN, KMeans
+from sklearn.cluster import DBSCAN, KMeans, kmeans_plusplus
 from sklearn.metrics import silhouette_score
 
 NOISE = -1
@@ -17,6 +20,44 @@ def standardize(points: np.ndarray) -> np.ndarray:
 def kmeans(points: np.ndarray, k: int, starts: int = 10, seed: int = 0) -> KMeans:
     """k-means keeps the best of several random starts. One start often stops in a worse solution."""
     return KMeans(k, n_init=starts, random_state=seed).fit(points)
+
+
+class Step(NamedTuple):
+    """One step of k-means: every point is in the group of its nearest centre."""
+
+    centers: np.ndarray
+    labels: np.ndarray
+    inertia: float  # sum of squared distances from the points to their centres
+
+
+def kmeans_steps(points: np.ndarray, centers: np.ndarray) -> list[Step]:
+    """Every step from the given centres until they stop moving. scikit-learn keeps only the last one."""
+    steps = []
+    while True:
+        distances = ((points[:, None] - centers) ** 2).sum(axis=2)
+        labels = distances.argmin(axis=1)
+        steps.append(Step(centers, labels, float(distances.min(axis=1).sum())))
+        members = [points[labels == group] for group in range(len(centers))]
+        moved = np.array([own.mean(axis=0) if len(own) else old for own, old in zip(members, centers, strict=True)])
+        if np.array_equal(moved, centers):
+            return steps
+        centers = moved
+
+
+def kmeans_runs(points: np.ndarray, k: int, starts: int = 10, seed: int = 0) -> list[list[Step]]:
+    """The steps from each of the random starts that kmeans() tries with the same arguments."""
+    random = np.random.RandomState(seed)
+    return [kmeans_steps(points, kmeans_plusplus(points, k, random_state=random)[0]) for _ in range(starts)]
+
+
+def in_wrong_group(truth: np.ndarray, labels: np.ndarray) -> np.ndarray:
+    """Marks the points outside their true group, after pairing found and true groups so that most points agree."""
+    table = np.zeros((labels.max() + 1, truth.max() + 1), int)
+    np.add.at(table, (labels, truth), 1)
+    found, true = linear_sum_assignment(table, maximize=True)
+    pair = np.full(len(table), -1)
+    pair[found] = true
+    return pair[labels] != truth
 
 
 def dbscan(points: np.ndarray, eps: float, min_points: int = 5) -> np.ndarray:

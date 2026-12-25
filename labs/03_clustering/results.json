@@ -105,5 +105,49 @@
     "2": 0.96,
     "5": 1.0,
     "10": 1.0
+  },
+  "step by step": {
+    "round": {
+      "sum of squares": [
+        760.0731,
+        622.9965,
+        339.1527,
+        135.9151,
+        134.8099
+      ],
+      "adjusted Rand": [
+        0.4458,
+        0.5214,
+        0.9507,
+        0.995,
+        0.995
+      ],
+      "points": 600,
+      "points in the wrong group": 1,
+      "starts": 10,
+      "starts that end in the groups of scikit-learn": 10
+    },
+    "two moons": {
+      "sum of squares": [
+        618.5037,
+        351.1195,
+        332.1677,
+        328.7454,
+        328.3961,
+        328.3341
+      ],
+      "adjusted Rand": [
+        0.4959,
+        0.4679,
+        0.4958,
+        0.51,
+        0.5244,
+        0.5244
+      ],
+      "points": 400,
+      "points in the wrong group": 55,
+      "starts": 10,
+      "starts that end in the groups of scikit-learn": 10
+    }
   }
 }
