@@ -10,6 +10,10 @@ The format follows [Keep a Changelog](https://keepachangelog.com/en/1.1.0/), ver
   `python labs/03_clustering/animate.py` draws it again.
 - The sum of squares and the adjusted Rand index of every step in `results.json` of lab 3. Tests compare them with the animation and its last step with scikit-learn.
 
+### Fixed
+
+- The READMEs create the environment with `python3`. macOS has no `python` command before the environment is active.
+
 ## [1.0.0] - 2026-12-24
 
 ### Changed

@@ -89,7 +89,7 @@ Tabel z zajęć nie ma w repozytorium ze względu na licencje. Sposób pomiaru p
 ```bash
 git clone https://github.com/kkkaxia/data-mining-labs.git
 cd data-mining-labs
-python -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
+python3 -m venv .venv && source .venv/bin/activate   # Windows: .venv\Scripts\activate
 pip install -e ".[dev]"
 python labs/03_customers/run.py
 ```
